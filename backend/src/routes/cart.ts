@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { getCart, upsertCartItem, removeCartItem, clearCart } from "../controllers/cartController";
+import { authenticate } from "../middleware/auth";
+const router = Router();
+router.use(authenticate);
+router.get("/", getCart);
+router.post("/", upsertCartItem);
+router.delete("/clear", clearCart);
+router.delete("/:productId/:variantId", removeCartItem);
+export default router;

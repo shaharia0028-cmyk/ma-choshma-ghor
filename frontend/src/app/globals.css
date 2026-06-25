@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --header-height: 80px;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  @apply bg-paper text-ink font-body antialiased;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display;
+}
+
+::selection {
+  @apply bg-copper-200 text-ink;
+}
+
+/* Visible keyboard focus everywhere — accessibility floor */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid theme("colors.copper.500");
+  outline-offset: 2px;
+}
+
+/* ---- Signature element: the Lens Ring ----
+   A hairline oval that echoes a lens silhouette. Used behind hero
+   imagery, around category icons, and as a hover ring on product
+   media. This is the one recurring, brand-specific graphic device. */
+.lens-ring {
+  position: relative;
+}
+.lens-ring::before {
+  content: "";
+  position: absolute;
+  inset: -6%;
+  border: 1px solid theme("colors.copper.300");
+  border-radius: 50%;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.lens-ring::after {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  border: 1px solid theme("colors.copper.100");
+  border-radius: 50%;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.skeleton {
+  @apply relative overflow-hidden bg-mist;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(238, 237, 232, 0) 0%,
+    rgba(255, 255, 255, 0.9) 50%,
+    rgba(238, 237, 232, 0) 100%
+  );
+  animation: shimmer 1.6s infinite;
+  transform: translateX(-100%);
+}
+
+.container-content {
+  @apply mx-auto max-w-content px-5 sm:px-6 lg:px-8;
+}
+
+.eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.18em] text-copper-600;
+}

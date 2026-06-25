@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { updateProfile, changePassword, getUserAddresses, createAddress, deleteAddress } from "../controllers/userController";
+import { authenticate } from "../middleware/auth";
+const router = Router();
+router.use(authenticate);
+router.patch("/profile", updateProfile);
+router.patch("/change-password", changePassword);
+router.get("/addresses", getUserAddresses);
+router.post("/addresses", createAddress);
+router.delete("/addresses/:id", deleteAddress);
+export default router;

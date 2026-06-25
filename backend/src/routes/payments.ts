@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { initiateSSLCommerz, sslCommerzIPN, initiateBkash, executeBkash, initiateNagad, confirmCOD } from "../controllers/paymentController";
+import { optionalAuth } from "../middleware/auth";
+const router = Router();
+router.post("/sslcommerz/init", optionalAuth, initiateSSLCommerz);
+router.post("/sslcommerz/ipn", sslCommerzIPN);
+router.post("/bkash/init", optionalAuth, initiateBkash);
+router.post("/bkash/execute", executeBkash);
+router.post("/nagad/init", optionalAuth, initiateNagad);
+router.post("/cod/confirm", confirmCOD);
+export default router;
