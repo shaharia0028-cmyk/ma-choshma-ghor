@@ -1,9 +1,9 @@
 {
   "version": 2,
   "name": "ma-choshma-ghor-frontend",
-  "buildCommand": "cd frontend && npm run build",
-  "outputDirectory": "frontend/.next",
-  "installCommand": "cd frontend && npm install",
+"buildCommand": "npm run build",
+"outputDirectory": ".next",
+"installCommand": "npm install",
   "framework": "nextjs",
   "headers": [
     {
